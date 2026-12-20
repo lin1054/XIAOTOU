@@ -1,0 +1,9 @@
+[CustomSkin]
+CommandButtonCooldown=interface\cooldown ui.mdx
+// Font keys verified against the installed game's UI\war3skins.txt.
+MasterFont=resource\fonts.ttf
+MessageFont=resource\fonts.ttf
+ChatFont=resource\fonts.ttf
+EscMenuTextFont=resource\fonts.ttf
+InfoPanelTextFont=resource\fonts.ttf
+TextTagFont=resource\fonts.ttf

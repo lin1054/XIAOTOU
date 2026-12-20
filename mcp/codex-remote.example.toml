@@ -1,0 +1,6 @@
+# Replace this example address with the host's VPN IPv4 address.
+[mcp_servers.xiaotou_remote]
+url = "http://100.80.10.20:8765/mcp"
+bearer_token_env_var = "XIAOTOU_MCP_TOKEN"
+startup_timeout_sec = 20
+tool_timeout_sec = 360

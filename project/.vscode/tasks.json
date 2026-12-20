@@ -1,0 +1,53 @@
+﻿{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "测试",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/../scripts/production.ps1", "-Action", "Play", "-ExpectedProject", "${workspaceFolder}"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "快速检查",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/../scripts/production.ps1", "-Action", "Quick", "-ExpectedProject", "${workspaceFolder}"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "打包",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/../scripts/production.ps1", "-Action", "Build", "-ExpectedProject", "${workspaceFolder}"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "完整测试",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/../scripts/production.ps1", "-Action", "Verify", "-ExpectedProject", "${workspaceFolder}"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "完整验收",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/../scripts/production.ps1", "-Action", "Release", "-ExpectedProject", "${workspaceFolder}"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "预览改动",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/../scripts/production.ps1", "-Action", "Plan", "-ExpectedProject", "${workspaceFolder}"],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

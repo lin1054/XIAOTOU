@@ -1,0 +1,45 @@
+local U=dofile('.vscode/tests/inmatch-ui.lua')
+local player=U.player;local s=player.thief
+local function click(name)
+ U.find(name).on_button_clicked()
+ U.loops[1]()
+end
+local start=#U.messages
+U.keys.on_key_down(KEY.F7);U.keys.on_key_down(KEY.F7);U.keys.on_key_up(KEY.F7)
+assert(#U.messages==start+1 and U.messages[start+1].params[1]=='summon')
+assert(not U.keys.on_key_down(KEY.F8),'F8 is already used by the hot reload plugin')
+click('F7 召箱 500金')
+assert(U.messages[#U.messages].params[1]=='summon')
+local dialog=U.modal
+s.inventory={{id='loot1',uid=41,level=1,field_slot=1,carried=false},
+ {id='loot1',uid=42,level=1,field_slot=2,carried=false},{id='loot1',uid=43,level=1,carried=false}}
+click('装备管理')
+assert(dialog.entries[2].link=='field' and dialog.entries[2].text:find('2/25',1,true))
+dialog.buttons[2].on_button_clicked();U.loops[1]()
+assert(dialog.entries[1].action=='take_loot' and dialog.entries[2].action=='merge_field' and not dialog.entries[3])
+dialog.buttons[1].on_button_clicked()
+assert(U.messages[#U.messages].params[1]=='take_loot' and U.messages[#U.messages].params[2]==41)
+dialog.buttons[2].on_button_clicked()
+assert(U.messages[#U.messages].params[1]=='merge_field' and U.messages[#U.messages].params[2]==41)
+click('查看草地')
+assert(U.messages[#U.messages].params[1]=='view_loot' and not dialog.shown)
+s.inventory={}
+click('核心与变异')
+assert(dialog.entries[1].action=='core')
+dialog.buttons[1].on_button_clicked();assert(U.messages[#U.messages].params[1]=='core' and not s.core)
+U.keys.on_key_down(KEY.F3);U.keys.on_key_up(KEY.F3);U.loops[1]()
+assert(dialog.entries[1].link=='nodes')
+click('F3 局外养成')
+assert(dialog.entries[1].link=='nodes')
+dialog.buttons[1].on_button_clicked();U.loops[1]()
+assert(dialog.pages==8 and dialog.entries[1].a=='node')
+click('返回')
+assert(dialog.entries[1].link=='nodes')
+click('高难远征')
+assert(dialog.entries[1].action=='expedition')
+click('当前构筑')
+assert(dialog.body.text:find('累计伤害',1,true))
+local n=#U.messages
+click('精简特效')
+assert(#U.messages==n)
+print('PASS: HUD opens loot, core, expedition, stats and profile pages. Rendering toggle is local.')

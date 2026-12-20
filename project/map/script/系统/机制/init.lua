@@ -1,0 +1,8 @@
+require '系统.机制.复活'
+require '系统.机制.力量提升与消耗品'
+require '系统.机制.获得物品显示'
+require '系统.机制.机制_debuff抗性'
+require '系统.机制.时间'
+require '系统.机制.技能面向角度'
+require '系统.机制.机制_战斗状态'
+require '系统.机制.机制_召唤宠物'

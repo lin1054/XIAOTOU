@@ -1,0 +1,17 @@
+# Local installs, downloaded helpers and diagnostics
+node_modules/
+npm-cache/
+bin/
+backups/
+*verification.json
+*.log
+
+# Generated client paths, remote settings and credentials
+.secrets/
+.env
+.env.*
+client-config.json
+remote-settings.json
+remote-token.txt
+*.toml
+!codex-remote.example.toml

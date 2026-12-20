@@ -1,0 +1,10 @@
+
+require("game.util.math")
+require("game.util.string")
+require("game.util.table")
+require("game.util.log")
+require("game.util.random")
+require("game.util.fps")
+require("game.util.lni")
+require("game.util.C")
+game.rnd.init()

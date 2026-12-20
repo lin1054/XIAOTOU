@@ -1,0 +1,16 @@
+# 地图、物编与脚本按字节校验，禁止 Git 自动改变换行。
+* -text
+*.w3x binary
+*.tga binary
+*.blp binary
+*.mdx binary
+*.ttf binary
+*.png binary
+*.xlsx binary
+*.w3e binary
+*.wpm binary
+*.shd binary
+*.doo binary
+*.w3r binary
+*.w3c binary
+*.mmp binary

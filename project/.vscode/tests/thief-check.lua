@@ -1,0 +1,51 @@
+local paths={
+ 'map/script/game/map/thief/learning_v2.lua',
+ 'map/script/game/map/player/hero_init.lua','map/script/界面/UI/聊天信息框.lua',
+ 'map/script/game/map/damage/registry.lua','map/script/game/map/damage/unit.lua','map/script/game/util/fps.lua','map/script/game/util/log.lua',
+ 'map/script/game/map/unit/base.lua','map/script/plugins/定期清理内存.lua','map/script/界面/UI/资源栏.lua',
+ 'map/script/界面/英雄属性.lua','map/script/game/map/thief/fixed_damage.lua',
+ 'map/script/game/map/thief/plan_data.lua','map/script/game/map/thief/content.lua','map/script/game/map/thief/formula.lua','map/script/game/map/thief/flow.lua',
+ 'map/script/game/map/thief/effects.lua','map/script/game/map/thief/rules_v1.lua','map/script/game/map/thief/engine.lua',
+ 'map/script/game/map/thief/combat.lua','map/script/game/map/thief/monsters.lua','map/script/界面/小偷局内.lua',
+ 'map/script/game/map/thief/experience.lua',
+ 'map/script/game/map/thief/config.lua','map/script/game/map/thief/rules.lua','map/script/game/map/thief/init.lua','map/script/game/map/thief/interaction.lua',
+ 'map/script/界面/小偷初版.lua','map/script/界面/init.lua','map/script/界面/按键闪烁.lua',
+ 'map/script/系统/init.lua','map/script/系统/机制/复活.lua','map/script/game/map/player/lumber_hauling.lua',
+ 'map/script/界面/UI/控制台.lua',
+ 'map/script/界面/预置/偷钱收益.lua','map/script/界面/预置/init.lua','map/script/界面/控制台/新技能栏.lua',
+ 'map/script/界面/console.lua',
+ 'map/script/game/map/thief/talents.lua','map/script/game/map/thief/auxiliary.lua','map/script/界面/开局天赋.lua',
+ 'map/script/界面/预置/参考漂浮文字.lua','map/script/界面/预置/UI飘字.lua','map/script/系统/伤害/base.lua',
+ 'map/script/界面/成长选择.lua','map/script/界面/技能测试.lua','map/script/game/map/thief/skill_test.lua','map/script/game/map/thief/cut.lua',
+ 'map/script/界面/tooltip.lua','map/script/界面/技能提示框.lua',
+ 'map/script/界面/强化选择.lua',
+ 'map/script/game/map/thief/projectiles.lua','map/script/game/map/thief/learning.lua',
+ 'map/script/game/map/thief/description.lua',
+}
+paths[#paths+1]='map/script/game/map/thief/spawning.lua'
+paths[#paths+1]='map/script/界面/预置/血条.lua'
+paths[#paths+1]='map/script/界面/控制台/英雄按钮.lua'
+paths[#paths+1]='map/script/界面/英雄进化.lua'
+paths[#paths+1]='map/script/界面/宝箱奖励.lua'
+paths[#paths+1]='map/script/界面/海克斯选择.lua'
+paths[#paths+1]='map/script/界面/控制台/商店按钮.lua'
+paths[#paths+1]='map/script/界面/预置/被动收入.lua'
+paths[#paths+1]='map/script/界面/控制台/底板.lua'
+paths[#paths+1]='map/script/game/map/thief/technology.lua'
+paths[#paths+1]='map/script/game/map/thief/evolution.lua'
+paths[#paths+1]='map/script/game/map/thief/monster_reference.lua'
+paths[#paths+1]='map/script/game/map/thief/monster_models.lua'
+paths[#paths+1]='map/script/game/map/thief/monster_skills.lua'
+paths[#paths+1]='map/script/game/core/timer.lua'
+paths[#paths+1]='map/script/game/core/event.lua'
+paths[#paths+1]='map/script/game/map/selector.lua'
+paths[#paths+1]='map/script/ui/base/detail/timer.lua'
+paths[#paths+1]='map/script/界面/提示框神器数据.lua'
+paths[#paths+1]='map/script/game/map/thief/campaign.lua'
+paths[#paths+1]='map/script/game/map/thief/loot_field.lua'
+paths[#paths+1]='map/script/game/map/thief/progression.lua'
+paths[#paths+1]='map/script/game/map/thief/archive.lua'
+paths[#paths+1]='map/script/game/map/thief/treasure.lua'
+paths[#paths+1]='map/script/界面/合作成长.lua'
+for _,path in ipairs(paths) do assert(loadfile(path),'Lua syntax failed: '..path) end
+print('PASS: '..#paths..' changed gameplay/UI Lua files compile')

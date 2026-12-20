@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>UI 制作器 · 小偷大作战</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand"><span class="brand-mark" data-icon="studio"></span><div><strong>UI 制作器</strong><span>小偷大作战</span></div></div>
+    <div class="header-file" id="header-file" aria-live="polite">正在读取工程…</div>
+    <div class="app-actions">
+      <button class="button" id="reload" title="重新读取当前文件"><span data-icon="reload"></span><span>重新读取</span></button>
+      <button class="button primary" id="save" disabled><span data-icon="save"></span><span>保存到 Lua</span><kbd>Ctrl S</kbd></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="navigation" aria-label="工程导航">
+      <section class="files-pane">
+        <div class="pane-heading"><h2>界面文件</h2><button class="icon-button" id="new-screen" title="新建界面" aria-label="新建界面"><span data-icon="plus"></span></button></div>
+        <label class="search"><span data-icon="search"></span><input id="file-search" type="search" placeholder="搜索界面" aria-label="搜索界面"></label>
+        <div class="file-list" id="file-list"></div>
+      </section>
+      <section class="layers-pane">
+        <div class="pane-heading"><h2>控件</h2><span class="pane-count" id="layer-count"></span></div>
+        <div class="layer-list" id="layer-list"></div>
+      </section>
+    </aside>
+
+    <section class="editor" aria-label="界面画布">
+      <div class="canvas-toolbar">
+        <div class="toolbar-group mode-group"><button class="icon-button active" id="select-mode" title="选择并拖动 (V)" aria-label="选择并拖动"><span data-icon="pointer"></span></button><button class="icon-button" id="hand-mode" title="平移画布 (H)" aria-label="平移画布"><span data-icon="hand"></span></button></div>
+        <div class="divider"></div>
+        <button class="button flat" id="add-control" title="在新建的界面中添加控件" aria-label="添加控件"><span data-icon="plus"></span><span>添加控件</span></button>
+        <button class="button flat" id="assets" title="贴图素材" aria-label="贴图素材"><span data-icon="image"></span><span>贴图素材</span></button>
+        <div class="toolbar-spacer"></div>
+        <button class="icon-button" id="grid-toggle" title="网格及 8 像素吸附" aria-label="网格及 8 像素吸附" aria-pressed="false"><span data-icon="grid"></span></button>
+        <button class="icon-button" id="hidden-toggle" title="显示在游戏中默认隐藏的控件" aria-label="显示隐藏控件" aria-pressed="true"><span data-icon="eye"></span></button>
+        <div class="divider"></div>
+        <div class="toolbar-group zoom-group"><button class="icon-button" id="zoom-out" title="缩小" aria-label="缩小"><span data-icon="minus"></span></button><button class="zoom-value" id="fit" title="缩放至适合画布">适应</button><button class="icon-button" id="zoom-in" title="放大" aria-label="放大"><span data-icon="plus"></span></button></div>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="stage" id="stage"><div class="artboard-meta"><span><span data-icon="monitor"></span> 游戏画布</span><span>1920 × 1080</span></div><div class="artboard" id="artboard" tabindex="0" aria-label="1920 × 1080 游戏预览"></div></div>
+        <div class="canvas-message" id="canvas-message" hidden></div>
+      </div>
+      <footer class="statusbar"><div class="status" id="status" role="status"><span class="status-dot"></span><span>正在连接本地工程</span></div><div class="status-coords" id="coords">X — &nbsp; Y —</div></footer>
+    </section>
+
+    <aside class="inspector" aria-label="控件属性">
+      <div class="pane-heading inspector-heading"><h2>属性检查器</h2><span data-icon="sliders"></span></div>
+      <div id="properties" class="properties"></div>
+    </aside>
+  </main>
+
+  <dialog id="new-dialog">
+    <form id="new-form">
+      <div class="dialog-heading"><h2>新建界面</h2><button class="icon-button" type="button" data-close aria-label="关闭"><span data-icon="close"></span></button></div>
+      <label class="form-label">界面名称<input name="name" maxlength="80" placeholder="例如：局内提示" required></label>
+      <label class="form-label">文件 ID <span>可留空，自动生成</span><input name="id" maxlength="60" placeholder="例如：match_notice" pattern="[a-z][a-z0-9_]{0,59}"></label>
+      <label class="form-label">布局<select name="template"><option value="blank">空白界面</option><option value="dialog">弹窗模板</option></select></label>
+      <p class="form-note">创建后保存为 <code>界面/ui_editor/screens/*.lua</code>，地图加载时会读取该文件。</p>
+      <div class="dialog-error" id="new-error" role="alert"></div>
+      <div class="dialog-actions"><button class="button" type="button" data-close>取消</button><button class="button primary" type="submit">创建并保存</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="control-dialog">
+    <form id="control-form">
+      <div class="dialog-heading"><h2>添加控件</h2><button class="icon-button" type="button" data-close aria-label="关闭"><span data-icon="close"></span></button></div>
+      <label class="form-label">控件类型<select name="type"><option value="panel">面板</option><option value="text">文本</option><option value="button">按钮</option><option value="texture">贴图</option></select></label>
+      <label class="form-label">控件名称<input name="name" maxlength="80" placeholder="使用默认名称"></label>
+      <label class="form-label">父控件<select name="parent"></select></label>
+      <div class="dialog-actions"><button class="button" type="button" data-close>取消</button><button class="button primary" type="submit">添加</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="asset-dialog" class="asset-dialog">
+    <div class="dialog-heading"><h2>贴图素材</h2><button class="icon-button" type="button" data-close aria-label="关闭"><span data-icon="close"></span></button></div>
+    <label class="search"><span data-icon="search"></span><input id="asset-search" type="search" placeholder="搜索资源路径" aria-label="搜索资源路径"></label>
+    <div id="asset-list" class="asset-list"></div>
+  </dialog>
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <div class="dialog-heading"><h2>确认操作</h2></div>
+      <p id="confirm-message"></p>
+      <div class="dialog-actions"><button class="button" value="cancel" autofocus>取消</button><button class="button danger" id="confirm-action" value="confirm">继续</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

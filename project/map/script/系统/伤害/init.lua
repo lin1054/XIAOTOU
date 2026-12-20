@@ -1,0 +1,1 @@
+require '系统.伤害.base'
